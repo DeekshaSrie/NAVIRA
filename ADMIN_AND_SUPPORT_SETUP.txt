@@ -1,0 +1,31 @@
+NAVIRA UPDATED PROJECT - ADMIN & CUSTOMER SUPPORT
+
+CHANGES MADE
+1. Admin product catalogue now loads only real database products after admin login. Demo/fallback cards are no longer shown in the admin editor, preventing edits/deletes against fake IDs.
+2. Product save refreshes the admin catalogue from the backend after create/update.
+3. Product delete refreshes the admin catalogue and displays the actual backend error/status instead of a generic message.
+4. Category matching is now case-insensitive for product create/update.
+5. Admin seeding no longer overwrites an existing admin password every time Spring Boot starts. It creates the default admin only when the account does not exist, and ensures the configured admin account has ADMIN role.
+6. Existing two-way customer support UI and backend endpoints are included: request submission, customer/admin request lists, conversation history, replies from both sides, and admin status updates. Hibernate ddl-auto=update creates the support tables on startup.
+
+ADMIN LOGIN / 401 RESET (LOCAL DEVELOPMENT)
+The configured default admin email is admin@navira.in. For a new database only, the configured default password is Admin@123 unless NOVACART_ADMIN_PASSWORD is set.
+
+If this admin account already exists and you do not know its password:
+1. Open backend/novacart-api/src/main/resources/application.properties.
+2. Change NAVIRA_RESET_ADMIN_PASSWORD=false to NAVIRA_RESET_ADMIN_PASSWORD=true.
+3. Save and start the backend once. This resets the configured admin account password to the value of NOVACART_ADMIN_PASSWORD (default Admin@123).
+4. Immediately change NAVIRA_RESET_ADMIN_PASSWORD back to false and save.
+5. Restart the backend, then log in using admin@navira.in and the configured password.
+
+Do not leave NAVIRA_RESET_ADMIN_PASSWORD=true. For a deployed/production site, set a strong unique NOVACART_ADMIN_PASSWORD through environment variables and do not use the local default.
+
+DATABASE
+The backend uses MySQL database navira. It uses spring.jpa.hibernate.ddl-auto=update and does not drop existing tables. Keep your own database backup before running any schema changes.
+
+RUN
+Backend: open backend/novacart-api in Eclipse as a Maven project; configure DB_USERNAME and DB_PASSWORD (or edit local application.properties), then run NovacartApiApplication.
+Frontend: open web/navira-web in terminal, run npm install, then npm run dev.
+
+TEST STATUS / LIMITATIONS
+App.jsx was parsed successfully with the installed Babel parser. A full frontend production build could not be run in this environment because the uploaded node_modules contains Windows-specific Rollup binaries and is missing the Linux optional Rollup package; run npm install on your Windows computer before npm run build. Maven is not installed in this environment, so backend compilation could not be executed here. Backend source was inspected and updated, but please run it in Eclipse to confirm compilation against your local Java 21/Maven setup.
