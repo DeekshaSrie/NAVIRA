@@ -19,7 +19,7 @@ const demo = [
     { id: 14, name: 'Slim Laptop for Work & Study', description: 'A lightweight everyday laptop for work and learning.', price: 52999, originalPrice: 64999, rating: 4.5, imageUrl: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=900', category: { name: 'Electronics' } },
     { id: 15, name: 'Portable Bluetooth Earbuds', description: 'Compact wireless earbuds with a clear balanced sound.', price: 1499, originalPrice: 2999, rating: 4.2, imageUrl: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=900', category: { name: 'Electronics' }, badge: 'Deal' },
     { id: 16, name: 'Mechanical Gaming Keyboard', description: 'Tactile keys and a clean setup for gaming and work.', price: 3299, originalPrice: 4999, rating: 4.4, imageUrl: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=900', category: { name: 'Electronics' } },
-    { id: 17, name: 'Men’s Casual Denim Jacket', description: 'A versatile layer with a timeless everyday fit.', price: 2199, originalPrice: 3599, rating: 4.3, imageUrl: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=900', category: { name: 'Fashion' } },
+    { id: 17, name: 'Men’s Casual Denim Jeans', description: 'A versatile layer with a timeless everyday fit.', price: 2199, originalPrice: 3599, rating: 4.3, imageUrl: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=900', category: { name: 'Fashion' } },
     { id: 18, name: 'Women’s Everyday Handbag', description: 'A practical everyday bag with a polished finish.', price: 1899, originalPrice: 2999, rating: 4.5, imageUrl: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900', category: { name: 'Fashion' } },
     { id: 19, name: 'Classic Analog Wristwatch', description: 'A minimal watch for everyday and occasion wear.', price: 2499, originalPrice: 3999, rating: 4.4, imageUrl: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=900', category: { name: 'Accessories' } },
     { id: 20, name: 'Polarised Sunglasses', description: 'A lightweight frame with a clean modern silhouette.', price: 899, originalPrice: 1599, rating: 4.1, imageUrl: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=900', category: { name: 'Accessories' } },
@@ -30,19 +30,19 @@ const demo = [
     { id: 25, name: 'Perfume Gift Collection', description: 'A selection of fresh everyday fragrance notes.', price: 1599, originalPrice: 2499, rating: 4.3, imageUrl: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=900', category: { name: 'Beauty' } },
     { id: 26, name: 'Professional Makeup Brush Set', description: 'A versatile brush set for everyday makeup routines.', price: 699, originalPrice: 1199, rating: 4.2, imageUrl: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=900', category: { name: 'Beauty' } },
     { id: 27, name: 'Adjustable Dumbbell Pair', description: 'Space-saving strength training equipment for home.', price: 3499, originalPrice: 5499, rating: 4.6, imageUrl: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900', category: { name: 'Sports' } },
-    { id: 28, name: 'Cricket Practice Bat', description: 'A dependable practice bat for weekend games.', price: 1299, originalPrice: 1999, rating: 4.3, imageUrl: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=900', category: { name: 'Sports' } },
+    { id: 28, name: 'Cricket Practice Ball', description: 'A dependable practice ball for weekend games.', price: 1299, originalPrice: 1999, rating: 4.3, imageUrl: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=900', category: { name: 'Sports' } },
     { id: 29, name: 'Outdoor Hiking Backpack', description: 'Roomy storage for day hikes and outdoor trips.', price: 2799, originalPrice: 4299, rating: 4.5, imageUrl: 'https://images.unsplash.com/photo-1622260614153-03223fb72052?w=900', category: { name: 'Sports' } },
     { id: 30, name: 'Organic Almonds 500g', description: 'A pantry essential for snacks and breakfast bowls.', price: 499, originalPrice: 699, rating: 4.5, imageUrl: 'https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=900', category: { name: 'Grocery' } },
     { id: 31, name: 'Premium Green Tea Pack', description: 'A refreshing tea selection for your daily break.', price: 299, originalPrice: 449, rating: 4.2, imageUrl: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=900', category: { name: 'Grocery' } },
-    { id: 32, name: 'Breakfast Oats Family Pack', description: 'Easy-to-prepare oats for quick everyday breakfasts.', price: 249, originalPrice: 349, rating: 4.4, imageUrl: 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=900', category: { name: 'Grocery' } },
-    { id: 33, name: 'The Art of Smart Living', description: 'An inspiring read on habits, focus and everyday life.', price: 399, originalPrice: 599, rating: 4.6, imageUrl: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=900', category: { name: 'Books' } },
+    { id: 32, name: 'Books', description: 'Old and traditional books.', price: 249, originalPrice: 349, rating: 4.4, imageUrl: 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=900', category: { name: 'Books' } },
+    { id: 33, name: 'Milk and Honey', description: 'An inspiring read on habits, focus and everyday life.', price: 399, originalPrice: 599, rating: 4.6, imageUrl: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=900', category: { name: 'Books' } },
     { id: 34, name: 'Beginner’s Guide to Technology', description: 'A friendly introduction to modern technology concepts.', price: 549, originalPrice: 799, rating: 4.3, imageUrl: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=900', category: { name: 'Books' } },
     { id: 35, name: 'Minimal Gold-tone Necklace', description: 'A delicate accessory for everyday styling.', price: 799, originalPrice: 1299, rating: 4.2, imageUrl: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=900', category: { name: 'Accessories' } },
     { id: 36, name: 'Everyday Leather Wallet', description: 'A compact wallet with practical card storage.', price: 699, originalPrice: 1099, rating: 4.3, imageUrl: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=900', category: { name: 'Accessories' } },
     { id: 37, name: 'USB-C Fast Charging Adapter', description: 'A compact fast-charging adapter for compatible devices.', price: 999, originalPrice: 1499, rating: 4.4, imageUrl: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=900', category: { name: 'Electronics' } },
     { id: 38, name: 'Women’s Everyday Sneakers', description: 'Versatile sneakers designed for daily comfort.', price: 2399, originalPrice: 3699, rating: 4.5, imageUrl: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=900', category: { name: 'Fashion' } },
     { id: 39, name: 'Kitchen Storage Container Set', description: 'Keep pantry essentials organised and easy to reach.', price: 899, originalPrice: 1399, rating: 4.3, imageUrl: 'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?w=900', category: { name: 'Home & Living' } },
-    { id: 40, name: 'Daily Sunscreen SPF 50', description: 'Everyday sun protection in a lightweight formula.', price: 449, originalPrice: 699, rating: 4.5, imageUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=900', category: { name: 'Beauty' } },
+    { id: 40, name: 'Cleanser', description: 'Everyday sun protection in a lightweight formula.', price: 449, originalPrice: 699, rating: 4.5, imageUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=900', category: { name: 'Beauty' } },
     { id: 41, name: 'Resistance Bands Set', description: 'A compact set for stretching and strength exercises.', price: 499, originalPrice: 799, rating: 4.3, imageUrl: 'https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=900', category: { name: 'Sports' } },
    
 ];
@@ -174,9 +174,18 @@ const [mySupportLoading, setMySupportLoading] = useState(false);
         setCheckoutOpen(false);
         toast('Order placed! Your tracking ID is ' + order.orderNumber);
     }
-    catch (e) {
-        console.error('Order checkout error:', e.response?.data || e);
-        toast(e?.response?.data?.message || 'Unable to place your order. Please try again.');
+   catch (e) {
+    console.error('Order checkout error:', e.response?.data || e);
+
+    const status = e.response?.status || 'No response';
+    const details =
+        e.response?.data?.message ||
+        e.response?.data?.error ||
+        e.message ||
+        'Unknown error';
+document
+    toast(`Order failed (${status}): ${details}`);
+
     } };
     const loadMySupportRequests = async () => {
         setMySupportLoading(true);
