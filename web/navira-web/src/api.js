@@ -1,7 +1,7 @@
 import axios from 'axios';
 export const api = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8083/api',
-    timeout: 12000,
+    baseURL: import.meta.env.VITE_API_BASE_URL || 'https://navira-ygoi.onrender.com/api',
+timeout: 30000,
     withCredentials: true
 });
 export async function loadProducts() {
