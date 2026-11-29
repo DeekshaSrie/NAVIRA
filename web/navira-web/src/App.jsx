@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, ShoppingCart, Heart, UserRound, Menu, X, Star, SlidersHorizontal, Plus, Minus, PackageCheck, Truck, ShieldCheck, Headphones, ChevronDown, LogOut } from 'lucide-react';
 import { api, loadProducts, placeOrder } from './api';
@@ -63,10 +63,67 @@ export default function App() {
   const [supportRequests, setSupportRequests] = useState([]), [supportLoading, setSupportLoading] = useState(false);
 const [mySupportRequests, setMySupportRequests] = useState([]);
 const [mySupportLoading, setMySupportLoading] = useState(false);
-    const [selectedSupportRequest, setSelectedSupportRequest] = useState(null);
+    
+const [selectedSupportRequest, setSelectedSupportRequest] = useState(null);
     const [supportReplies, setSupportReplies] = useState([]);
     const [supportReplyText, setSupportReplyText] = useState('');
     const [replyLoading, setReplyLoading] = useState(false);
+
+    const overlayHistoryRef = useRef(false);
+
+const overlayOpen = Boolean(
+    cartOpen ||
+    authOpen ||
+    checkoutOpen ||
+    supportOpen ||
+    workspace ||
+    editingProduct
+);
+
+useEffect(() => {
+    const handlePopState = () => {
+        if (!overlayHistoryRef.current) return;
+
+        overlayHistoryRef.current = false;
+
+        if (editingProduct) {
+            setEditingProduct(null);
+        } else if (checkoutOpen) {
+            setCheckoutOpen(false);
+        } else if (supportOpen) {
+            setSupportOpen(false);
+        } else if (authOpen) {
+            setAuthOpen(false);
+        } else if (cartOpen) {
+            setCartOpen(false);
+        } else if (workspace) {
+            setWorkspace(null);
+        }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+
+    return () => {
+        window.removeEventListener('popstate', handlePopState);
+    };
+}, [
+    editingProduct,
+    checkoutOpen,
+    supportOpen,
+    authOpen,
+    cartOpen,
+    workspace
+]);
+
+useEffect(() => {
+    if (overlayOpen && !overlayHistoryRef.current) {
+        window.history.pushState({ naviraOverlay: true }, '');
+        overlayHistoryRef.current = true;
+    } else if (!overlayOpen && overlayHistoryRef.current) {
+        overlayHistoryRef.current = false;
+        window.history.back();
+    }
+}, [overlayOpen]);
     useEffect(() => { loadProducts().then(d => { if (d?.length) {
         const normalised = d.map((p) => ({ ...p, name: p.name === 'Carry-On Weekender' ? 'Everyday Travel Backpack' : p.name, originalPrice: Number(p.originalPrice ?? p.original_price ?? p.price), imageUrl: p.imageUrl ?? p.image_url ?? p.image ?? demo[0].imageUrl, rating: Number(p.rating ?? 4.2), category: typeof p.category === 'string' ? { name: p.category } : p.category ?? { name: p.categoryName ?? p.category_name ?? 'Other' } }));
         const ids = new Set(normalised.map((p) => String(p.id)));
